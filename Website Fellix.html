@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio Fellix Syahputra</title>
+
+  <!-- Fonts: Montserrat (heading), Open Sans (body), Courier for script/naskah -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------------
+       Theme colors & basic vars
+       ------------------------- */
+    :root{
+      --bg: #f6fbff;             /* very light blue background */
+      --card: #ffffff;           /* card / panel bg */
+      --text: #0b2545;           /* dark navy text */
+      --muted: #5b708f;          /* muted text */
+      --accent: #66b3ff;         /* light blue accent */
+      --accent-2: #2d9cdb;       /* stronger blue */
+      --glass: rgba(102,179,255,0.12);
+      --radius: 12px;
+      --transition: 260ms cubic-bezier(.2,.9,.3,1);
+      --maxwidth: 1100px;
+      --courier-size: 12pt;      /* 12 point Courier for naskah/code */
+    }
+
+    /* -------------------------
+       Reset & base
+       ------------------------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      scroll-behavior:smooth; /* smooth scroll */
+    }
+    a{color:inherit}
+
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:28px 18px}
+
+    /* -------------------------
+       NAVBAR
+       ------------------------- */
+    .navbar{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg,var(--glass),transparent);
+      border-bottom:1px solid rgba(45,156,219,0.06);
+    }
+    .nav-inner{max-width:var(--maxwidth);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-family:"Montserrat";
+      box-shadow:0 8px 20px rgba(45,156,219,0.12);
+      font-size:18px;
+    }
+    .nav-links{display:flex;gap:10px;align-items:center}
+    .nav-links a{color:var(--text);text-decoration:none;padding:8px 10px;border-radius:8px;transition:background var(--transition)}
+    .nav-links a:hover{background:rgba(13,37,69,0.04)}
+    .cta{background:var(--accent-2);color:white;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-family:"Montserrat"}
+
+    .hamb{display:none;padding:8px;border-radius:8px;border:0;background:transparent;font-size:20px}
+    @media (max-width:820px){
+      .nav-links{display:none}
+      .hamb{display:inline-flex}
+      .mobile-menu{display:none}
+      .mobile-menu.open{display:block;position:absolute;right:16px;top:66px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.08)}
+      .mobile-menu a{display:block;padding:8px 10px;border-radius:8px;color:var(--text)}
+    }
+
+    /* -------------------------
+       HERO
+       ------------------------- */
+    .hero{
+      display:flex;gap:28px;align-items:center;justify-content:space-between;padding:36px 0;flex-wrap:wrap;
+    }
+    .hero-left{flex:1;min-width:260px}
+    h1{
+      font-family:"Montserrat";
+      font-size:34px;margin:0 0 8px;color:var(--text);
+      letter-spacing:0.4px;
+    }
+    .tagline{font-family:"Open Sans";color:var(--muted);margin:0 0 18px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;transition:transform var(--transition);font-family:"Montserrat"}
+    .btn:active{transform:scale(.98)}
+    .btn-outline{background:transparent;border:1px solid rgba(11,37,69,0.06);font-family:"Open Sans"}
+    .hero-right{width:360px;min-width:220px}
+
+    .profile-photo{
+      border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(13,37,69,0.06);
+      border:6px solid rgba(255,255,255,0.55);
+    }
+    .profile-photo img{display:block;width:100%;height:auto}
+
+    /* -------------------------
+       SECTIONS & CARDS
+       ------------------------- */
+    section{padding:28px 0}
+    .section-title{font-family:"Montserrat";font-size:20px;margin:0 0 12px}
+    .muted{color:var(--muted)}
+
+    /* two-column layout */
+    .two-col{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    @media (max-width:920px){ .two-col{grid-template-columns:1fr} }
+
+    .card{background:var(--card);padding:14px;border-radius:var(--radius);box-shadow:0 12px 30px rgba(13,37,69,0.04)}
+
+    /* hobby/material list */
+    .icon-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .icon{
+      background:linear-gradient(135deg,rgba(102,179,255,0.12),rgba(45,156,219,0.06));
+      padding:8px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
+      min-width:44px;min-height:44px;justify-content:center;font-weight:700;color:var(--accent-2)
+    }
+
+    /* Courier style for script/naskah preview */
+    pre.naskah{
+      font-family: "Courier New", Courier, monospace;
+      font-size: var(--courier-size);
+      background: #fbfbfb;padding:12px;border-radius:8px;overflow:auto;border:1px solid rgba(11,37,69,0.04);
+    }
+
+    /* -------------------------
+       PORTFOLIO GRID
+       ------------------------- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .thumb{
+      border-radius:10px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,rgba(102,179,255,0.02),transparent);
+      transition:transform var(--transition),box-shadow var(--transition);box-shadow:0 8px 24px rgba(13,37,69,0.04);
+      opacity:0;transform:translateY(16px);
+    }
+    .thumb img{width:100%;height:160px;object-fit:cover;display:block}
+    .thumb .meta{padding:10px}
+    .thumb:hover{transform:translateY(-6px);box-shadow:0 22px 60px rgba(13,37,69,0.08)}
+
+    /* modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;opacity:0;pointer-events:none;transition:opacity 220ms}
+    .modal-backdrop.open{opacity:1;pointer-events:auto}
+    .modal{background:var(--card);max-width:900px;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.45)}
+    .modal-media{width:100%;height:480px;background:#000;display:flex;align-items:center;justify-content:center}
+    .modal-content{padding:16px}
+    .close-btn{position:absolute;right:18px;top:18px;background:rgba(255,255,255,0.06);border-radius:8px;padding:6px 8px;color:white;border:0}
+
+    /* reveal class for animations */
+    .reveal{opacity:1;transform:none;transition:opacity 520ms var(--transition),transform 520ms var(--transition)}
+
+    /* contact form */
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(11,37,69,0.06);background:transparent;color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:flex;gap:8px;flex-wrap:wrap}
+
+    footer{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* small helpers */
+    .flex{display:flex;align-items:center;gap:8px}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" role="banner">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">FS</div>
+        <div>
+          <div style="font-weight:700;font-family:Montserrat">Fellix Octafian Syahputra</div>
+          <div style="font-size:12px;color:var(--muted)">Portofolio Pribadi — XII-7</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#hobi">Hobi & Materi</a>
+          <a href="#portfolio">Karya</a>
+          <a href="#bts">Behind the Scene</a>
+          <a href="#contact">Kontak</a>
+          <a class="cta" id="downloadCv" href="#" title="Unduh CV (PDF)">⬇ CV</a>
+        </div>
+
+        <button class="hamb" id="hambBtn" aria-label="Buka menu">☰</button>
+
+        <div class="mobile-menu" id="mobileMenu" role="menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#hobi">Hobi & Materi</a>
+          <a href="#portfolio">Karya</a>
+          <a href="#bts">Behind the Scene</a>
+          <a href="#contact">Kontak</a>
+          <a id="downloadCvMobile">Unduh CV</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home">
+    <section class="container hero">
+      <div class="hero-left">
+        <h1>Fellix Octafian Syahputra</h1>
+        <p class="tagline">Remaja pembuat film & editor — menceritakan kisah lewat setiap frame.</p>
+        <div class="hero-actions">
+          <a class="btn cta" href="#portfolio">Lihat Karya</a>
+          <a class="btn btn-outline" href="#contact">Hubungi Saya</a>
+        </div>
+
+        <div style="height:16px"></div>
+        <div class="muted">Tema: Portofolio pribadi — media promosi, bukti portofolio untuk jenjang pendidikan, dan wadah minat & bakat.</div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-photo card">
+          <!-- Ganti src ke foto kamu -->
+          <img src="https://picsum.photos/520/360?random=15" alt="Foto Fellix">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container section">
+      <h2 class="section-title">About / Tentang Saya</h2>
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <p style="margin:0 0 8px"><strong>Nama:</strong> Fellix Octafian Syahputra</p>
+            <p style="margin:0 0 8px"><strong>Kelas:</strong> XII-7</p>
+            <p style="margin:0 0 8px"><strong>Moto hidup:</strong> "Perubahan tak datang dari luar, tapi dari dalam yang memanggil pulang."</p>
+            <hr style="border:none;border-top:1px solid rgba(11,37,69,0.04);margin:12px 0">
+            <p class="muted">Beberapa skill & alat:</p>
+            <ul class="muted">
+              <li>Editing video (Premiere Pro, DaVinci Resolve)</li>
+              <li>Desain poster & grafis (Photoshop/Canva)</li>
+              <li>Dasar sinematografi & penulisan naskah</li>
+            </ul>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-family:Montserrat">Tujuan Website</h3>
+            <ul class="muted">
+              <li>Menjadi media promosi diri dan menunjukkan skill/karya.</li>
+              <li>Menjadi bukti portofolio saat mengajukan ke jenjang pendidikan atau beasiswa.</li>
+              <li>Menyajikan informasi minat & bakat (film & editing) untuk kolaborator.</li>
+              <li>Memudahkan kontak lewat form atau WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin:0 0 8px">Kontak Cepat</h4>
+          <p class="muted" style="margin:0 0 12px">Ganti nomor WA di tombol jika sudah siap.</p>
+          <div style="display:flex;gap:8px">
+            <a class="btn cta" href="#contact">Kirim Pesan</a>
+            <!-- Ganti nomor WA berikut (628xxxxxxxxxx) -->
+            <a class="btn btn-outline" href="https://wa.me/6281234567890?text=Halo%20Fellix%2C%20saya%20ingin%20mengajak%20kolaborasi" target="_blank" rel="noopener">Chat WA</a>
+          </div>
+          <div style="height:12px"></div>
+          <div>
+            <strong>Download CV</strong>
+            <p class="muted" style="margin:6px 0">File CV / Portofolio (PDF) dapat diunduh di sini.</p>
+            <a id="cvLink" href="#" class="btn btn-outline">Unduh CV (PDF)</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HOBI & MATERI -->
+    <section id="hobi" class="container section">
+      <h2 class="section-title">Hobi & Materi Pembuatan Film</h2>
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <h3 style="margin-top:0;font-family:Montserrat">Hobi</h3>
+            <p class="muted">Saya suka membuat video pendek, memotret suasana, dan bereksperimen dengan editing untuk menyampaikan pesan kuat dalam durasi singkat.</p>
+
+            <div style="height:12px"></div>
+            <h4 style="margin:0 0 8px">Materi pembuatan film (ringkas)</h4>
+            <ol class="muted">
+              <li>Pra-Produksi: ide, naskah, storyboard.</li>
+              <li>Produksi: pengambilan gambar (shot list, framing, pencahayaan).</li>
+              <li>Pasca-Produksi: editing, color grading, sound design.</li>
+              <li>Distribusi: upload, promosi, submit ke lomba/kompetisi.</li>
+            </ol>
+            <div style="height:12px"></div>
+            <strong>Naskah contoh (preview):</strong>
+            <pre class="naskah">INT. RUANG TAMU - MALAM
+FELIX duduk menatap kamera. Suara hujan di luar. Dia membuka kotak berisi foto lama...
+            </pre>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin:0 0 8px">Gambar & Ikon</h4>
+          <div class="icon-row">
+            <div class="icon">📷</div>
+            <div class="icon">📝</div>
+            <div class="icon">💻</div>
+            <div class="icon">🎬</div>
+          </div>
+
+          <div style="height:12px"></div>
+          <p class="muted">Gambar yang disarankan: foto wajah, ikon kamera/kertas naskah/laptop, dan beberapa shot dari film yang sudah dibuat.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="container section">
+      <h2 class="section-title">Karya / Portfolio</h2>
+      <p class="muted" style="margin:0 0 12px">Klik salah satu karya untuk melihat detail atau preview.</p>
+      <div class="grid" id="portfolioGrid">
+        <!-- Sample cards: ganti data-* sesuai karya kamu -->
+        <article class="thumb card" data-title="Kilasan Memori" data-desc="Short film tentang anak yang belajar menari." data-media="https://www.youtube.com/embed/dQw4w9WgXcQ">
+          <img src="https://picsum.photos/520/360?random=21" alt="Kilasan Memori">
+          <div class="meta">
+            <strong>Kilasan Memori</strong>
+            <div class="muted" style="font-size:13px">Short film • 3:30</div>
+          </div>
+        </article>
+
+        <article class="thumb card" data-title="Poster: Hitam Putih yang Memilih" data-desc="Poster film pendek 'Hitam Putih yang Memilih'." data-media="">
+          <img src="https://picsum.photos/520/360?random=22" alt="Poster">
+          <div class="meta">
+            <strong>Poster 'Hitam Putih'</strong>
+            <div class="muted" style="font-size:13px">Poster • 2025</div>
+          </div>
+        </article>
+
+        <article class="thumb card" data-title="Showreel" data-desc="Highlight karya terbaik." data-media="https://www.youtube.com/embed/oHg5SJYRHA0">
+          <img src="https://picsum.photos/520/360?random=23" alt="Showreel">
+          <div class="meta">
+            <strong>Showreel</strong>
+            <div class="muted" style="font-size:13px">Video • 1:00</div>
+          </div>
+        </article>
+
+        <article class="thumb card" data-title="Street Portrait" data-desc="Seri potret jalanan." data-media="">
+          <img src="https://picsum.photos/520/360?random=24" alt="Street Portrait">
+          <div class="meta">
+            <strong>Street Portrait</strong>
+            <div class="muted" style="font-size:13px">Foto • 2024</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BEHIND THE SCENE -->
+    <section id="bts" class="container section">
+      <h2 class="section-title">Behind the Scene</h2>
+      <div class="card">
+        <p class="muted">Contoh proses pembuatan film singkat: ide → naskah → shooting (shot list) → editing → final color grading. Sertakan foto-foto proses dan catatan singkat tiap tahap pada bagian ini.</p>
+        <div style="height:12px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <img src="https://picsum.photos/320/200?random=31" style="border-radius:8px" alt="">
+          <img src="https://picsum.photos/320/200?random=32" style="border-radius:8px" alt="">
+          <img src="https://picsum.photos/320/200?random=33" style="border-radius:8px" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container section">
+      <h2 class="section-title">Kontak</h2>
+      <div class="two-col">
+        <div class="card">
+          <form id="contactForm" onsubmit="return submitContact(event)">
+            <div style="margin-bottom:10px">
+              <label class="muted">Nama</label>
+              <input id="name" required placeholder="Nama lengkap"/>
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="muted">Email</label>
+              <input id="email" type="email" required placeholder="email@contoh.com"/>
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="muted">Pesan</label>
+              <textarea id="message" required placeholder="Ceritakan proyekmu singkat saja"></textarea>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn cta" type="submit">Kirim</button>
+              <!-- ganti nomor WA di href -->
+              <a class="btn btn-outline" id="waBtn" href="https://wa.me/6281234567890?text=Halo%20Fellix%2C%20saya%20ingin%20mengajak%20kolaborasi" target="_blank">Chat WA</a>
+              <div id="formNote" class="muted" style="font-size:13px"></div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card">
+          <strong>Social</strong>
+          <p class="muted" style="margin:8px 0">Tambahkan link Instagram / YouTube / Behance / LinkedIn di sini.</p>
+          <div style="height:8px"></div>
+          <div class="muted">CV / Portofolio: <a href="#" id="downloadCvAnchor">Unduh PDF</a></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PREVIEW -->
+  <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="position:relative">
+        <button class="close-btn" id="closeModal" aria-label="Tutup">✕</button>
+        <div class="modal-media" id="modalMedia" aria-hidden="false">
+          <div style="color:white" id="mediaPlaceholder">Preview</div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <h3 id="modalTitle">Judul</h3>
+        <p id="modalDesc" class="muted">Deskripsi singkat karya akan muncul di sini.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Fellix Octafian Syahputra — Portofolio Pribadi
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Helpers
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    // Pre-fill year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const hambBtn = document.getElementById('hambBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hambBtn && hambBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('reveal'); observer.unobserve(e.target); }
+      })
+    }, {threshold:0.12});
+
+    // Observe thumbs and some sections
+    $$('.thumb, .card, .hero-left, .hero-right, .section-title').forEach(el => observer.observe(el));
+
+    // Portfolio modal preview
